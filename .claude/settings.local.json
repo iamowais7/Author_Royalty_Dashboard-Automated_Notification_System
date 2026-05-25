@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Path \"$env:USERPROFILE\\\\Desktop\" -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem -Path \"$env:USERPROFILE\\\\Downloads\" -ErrorAction SilentlyContinue | Select-Object Name)"
+    ]
+  }
+}

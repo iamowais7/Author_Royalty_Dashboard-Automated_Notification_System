@@ -1,0 +1,350 @@
+{
+  "name": "BookLeaf - Royalty Summary Generator",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bookleaf-royalty-summary",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": false
+        }
+      },
+      "id": "f1a2b3c4-d5e6-7890-abcd-111111111111",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 300],
+      "webhookId": "bookleaf-royalty-webhook-001"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract incoming data\nconst body = $input.first().json;\nconst headers = $input.first().headers || {};\n\n// =====================================================\n// CHANGE THIS to any secret string you want.\n// Use the same value in Bubble's API Connector header.\n// =====================================================\nconst expectedKey = 'bl-bookleaf-secret-2026';\n\n// Validate API key\nconst incomingKey = headers['x-api-key'] || '';\n\nif (incomingKey !== expectedKey) {\n  return [{ json: { authenticated: false, error: 'Invalid or missing API key' } }];\n}\n\n// Validate required fields\nif (!body.author_id || !body.notification_log_id) {\n  return [{ json: { authenticated: false, error: 'Missing required fields: author_id, notification_log_id' } }];\n}\n\nreturn [{ json: { authenticated: true, payload: body } }];"
+      },
+      "id": "a2b3c4d5-e6f7-8901-bcde-222222222222",
+      "name": "Validate Auth & Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "auth-check-001",
+              "leftValue": "={{ $json.authenticated }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b3c4d5e6-f7a8-9012-cdef-333333333333",
+      "name": "Auth OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"success\": false, \"error\": {{ JSON.stringify($json.error) }} }",
+        "options": {
+          "responseCode": 401
+        }
+      },
+      "id": "c4d5e6f7-a8b9-0123-defa-444444444444",
+      "name": "Reject Unauthorized",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [920, 480]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build the AI prompt from the author payload\nconst payload = $json.payload;\nconst author = payload.author;\nconst books = payload.books || [];\nconst summary = payload.summary || {};\n\n// Format currency for Indian Rupees\nconst formatINR = (amount) => {\n  if (amount === null || amount === undefined) return '₹0';\n  return '₹' + amount.toLocaleString('en-IN');\n};\n\n// Format dates nicely\nconst formatDate = (dateStr) => {\n  if (!dateStr) return 'N/A';\n  const d = new Date(dateStr);\n  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });\n};\n\n// Determine next payout window based on current date\nconst today = new Date();\nconst month = today.getMonth() + 1; // 1-12\nlet nextPayoutQuarter, nextPayoutDate;\nif (month >= 4 && month <= 6) {\n  nextPayoutQuarter = 'Q1 (Apr–Jun ' + today.getFullYear() + ')';\n  nextPayoutDate = '14 August ' + today.getFullYear();\n} else if (month >= 7 && month <= 9) {\n  nextPayoutQuarter = 'Q2 (Jul–Sep ' + today.getFullYear() + ')';\n  nextPayoutDate = '14 November ' + today.getFullYear();\n} else if (month >= 10 && month <= 12) {\n  nextPayoutQuarter = 'Q3 (Oct–Dec ' + today.getFullYear() + ')';\n  nextPayoutDate = '13 February ' + (today.getFullYear() + 1);\n} else {\n  nextPayoutQuarter = 'Q4 (Jan–Mar ' + today.getFullYear() + ')';\n  nextPayoutDate = '15 May ' + today.getFullYear();\n}\n\n// Categorise books\nconst publishedBooks = books.filter(b => b.status === 'Published');\nconst inProductionBooks = books.filter(b => b.status === 'In Production');\nconst overdueBooks = publishedBooks.filter(b => b.royalty_status === 'Overdue');\nconst pendingBooks = publishedBooks.filter(b => b.royalty_status === 'Pending');\nconst paidBooks = publishedBooks.filter(b => b.royalty_status === 'Paid');\n\n// Build book details text\nconst bookDetailsText = publishedBooks.map(b => {\n  return `  Book: \"${b.title}\" (${b.genre})\n  ISBN: ${b.isbn || 'Pending assignment'}\n  MRP: ${formatINR(b.mrp)} | Print Partner: ${b.print_partner}\n  Platforms: ${(b.platforms || []).join(', ') || 'N/A'}\n  Total Copies Sold: ${(b.total_copies_sold || 0).toLocaleString('en-IN')}\n  Total Royalty Earned: ${formatINR(b.total_royalty_earned)}\n  Royalty Paid: ${formatINR(b.royalty_paid)}\n  Royalty Pending: ${formatINR(b.royalty_pending)}\n  Last Payout Date: ${formatDate(b.last_payout_date)}\n  Status: ${b.royalty_status}`;\n}).join('\\n\\n');\n\nconst inProductionText = inProductionBooks.length > 0\n  ? inProductionBooks.map(b => `  - \"${b.title}\" (currently in production, not yet published)`).join('\\n')\n  : '';\n\nconst systemPrompt = `You are a communications specialist for BookLeaf Publishing, a professional self-publishing company based in India. You write royalty summary emails to authors on behalf of the BookLeaf team.\n\nBookLeaf's Communication Style:\n- Warm, professional, and supportive — authors are partners, not just clients\n- Clear and transparent about financial figures with no ambiguity\n- Encouraging about the author's publishing journey\n- Precise about timelines and payout processes\n- Uses respectful salutations (Dear [Author Name],)\n- Signs off as \"The BookLeaf Publishing Team\"\n- Never uses jargon; keeps financial explanations accessible\n- Tone: like a trusted advisor writing to a valued collaborator\n\nBookLeaf Royalty Payout Policy:\n- Royalties are calculated quarterly: Q1 (Apr–Jun), Q2 (Jul–Sep), Q3 (Oct–Dec), Q4 (Jan–Mar)\n- Payouts are processed within 45 days of each quarter's close\n- Schedule: Q1 paid by 14 Aug | Q2 paid by 14 Nov | Q3 paid by 13 Feb | Q4 paid by 15 May\n- Royalty rate: 12% of MRP per copy sold\n- Authors with ₹0 pending are fully paid up for all completed quarters\n\nIMPORTANT: Generate ONLY the email body. No subject line. Start with 'Dear [Name],' and end with 'The BookLeaf Publishing Team'. Use clear sections with labels like 'Royalty Summary', 'Book-by-Book Breakdown', etc.`;\n\nconst userMessage = `Generate a professional, warm royalty summary email for the following author:\n\nAUTHOR INFORMATION:\nName: ${author.name}\nCity: ${author.city}\n\nPUBLISHED BOOKS ROYALTY DATA:\n${bookDetailsText || 'No published books yet.'}\n\n${inProductionBooks.length > 0 ? 'BOOKS IN PRODUCTION:\\n' + inProductionText : ''}\n\nCONSOLIDATED SUMMARY:\nTotal Royalty Earned (all books): ${formatINR(summary.total_earned)}\nTotal Royalty Paid: ${formatINR(summary.total_paid)}\nTotal Royalty Pending: ${formatINR(summary.total_pending)}\n\nROYALTY STATUS BREAKDOWN:\n- Overdue books (pending > 90 days): ${overdueBooks.length}\n- Books with pending within cycle: ${pendingBooks.length}\n- Books fully paid up: ${paidBooks.length}\n\nCURRENT QUARTER: ${nextPayoutQuarter}\nNEXT PAYOUT DEADLINE: ${nextPayoutDate}\n\nINSTRUCTIONS:\n1. Start with a warm, personalised greeting using the author's first name\n2. Give a clear royalty summary with the consolidated figures\n3. List each published book with its royalty figures\n4. If any royalties are pending, explain when to expect the next payout based on the quarter schedule\n5. If any royalties are overdue (status: Overdue), acknowledge this professionally and assure resolution\n6. If all royalties are paid up, give a warm, positive acknowledgement\n7. If any books are in production, mention their status briefly\n8. Close warmly and professionally as BookLeaf Publishing Team`;\n\nreturn [{\n  json: {\n    notification_log_id: payload.notification_log_id,\n    author_id: payload.author_id,\n    author_email: author.email,\n    author_name: author.name,\n    system_prompt: systemPrompt,\n    user_message: userMessage,\n    bubble_callback_url: 'https://YOUR-APP.bubbleapps.io/api/1.1/wf/update_notification_log'\n  }\n}];"
+      },
+      "id": "d5e6f7a8-b9c0-1234-efab-555555555555",
+      "name": "Build AI Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [920, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=YOUR_GEMINI_API_KEY",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [\n    {\n      \"role\": \"user\",\n      \"parts\": [{ \"text\": {{ JSON.stringify($json.user_message) }} }]\n    }\n  ],\n  \"systemInstruction\": {\n    \"parts\": [{ \"text\": {{ JSON.stringify($json.system_prompt) }} }]\n  },\n  \"generationConfig\": {\n    \"maxOutputTokens\": 1500,\n    \"temperature\": 0.7\n  }\n}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "e6f7a8b9-c0d1-2345-fabc-666666666666",
+      "name": "Call Gemini API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1160, 300],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract the generated email from Gemini's response\nconst response = $input.first().json;\n\nlet emailContent;\ntry {\n  // Gemini response format: { candidates: [{ content: { parts: [{ text: '...' }] } }] }\n  if (response.candidates && response.candidates.length > 0) {\n    emailContent = response.candidates[0].content.parts[0].text;\n  } else {\n    throw new Error('Unexpected Gemini API response: ' + JSON.stringify(response));\n  }\n} catch (e) {\n  throw new Error('Failed to parse AI response: ' + e.message);\n}\n\n// Pass through context from previous node\nconst context = $('Build AI Prompt').first().json;\n\nreturn [{\n  json: {\n    notification_log_id: context.notification_log_id,\n    author_id: context.author_id,\n    author_email: context.author_email,\n    author_name: context.author_name,\n    email_content: emailContent,\n    status: 'Success',\n    processed_at: new Date().toISOString(),\n    bubble_callback_url: context.bubble_callback_url\n  }\n}];"
+      },
+      "id": "f7a8b9c0-d1e2-3456-abcd-777777777777",
+      "name": "Parse AI Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1400, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.bubble_callback_url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR-BUBBLE-API-KEY-HERE"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"notification_log_id\": {{ JSON.stringify($json.notification_log_id) }},\n  \"status\": \"Success\",\n  \"email_content\": {{ JSON.stringify($json.email_content) }},\n  \"processed_at\": {{ JSON.stringify($json.processed_at) }}\n}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "a8b9c0d1-e2f3-4567-bcde-888888888888",
+      "name": "Update Bubble - Success",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1640, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"success\": true, \"message\": \"Royalty summary generated and logged successfully\", \"notification_log_id\": {{ JSON.stringify($('Build AI Prompt').first().json.notification_log_id) }} }",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "b9c0d1e2-f3a4-5678-cdef-999999999999",
+      "name": "Respond 200 OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1880, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Handle AI API failure - extract error details\nconst error = $input.first().json;\nconst context = $('Build AI Prompt').first().json;\n\nconst errorMessage = error.error?.message || error.message || 'AI API call failed with unknown error';\nconst errorCode = error.error?.type || error.status || 'unknown_error';\n\nconsole.error('AI API Error:', errorCode, errorMessage);\n\nreturn [{\n  json: {\n    notification_log_id: context.notification_log_id,\n    author_id: context.author_id,\n    status: 'Failed',\n    error_message: `AI API Error (${errorCode}): ${errorMessage}`,\n    processed_at: new Date().toISOString(),\n    bubble_callback_url: context.bubble_callback_url\n  }\n}];"
+      },
+      "id": "c0d1e2f3-a4b5-6789-defa-aaaaaaaaaaaa",
+      "name": "Handle AI Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1400, 500]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.bubble_callback_url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR-BUBBLE-API-KEY-HERE"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"notification_log_id\": {{ JSON.stringify($json.notification_log_id) }},\n  \"status\": \"Failed\",\n  \"error_message\": {{ JSON.stringify($json.error_message) }},\n  \"processed_at\": {{ JSON.stringify($json.processed_at) }}\n}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "d1e2f3a4-b5c6-7890-efab-bbbbbbbbbbbb",
+      "name": "Update Bubble - Failed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1640, 500]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"success\": false, \"error\": \"AI processing failed. Status logged as Failed in notification log.\" }",
+        "options": {
+          "responseCode": 500
+        }
+      },
+      "id": "e2f3a4b5-c6d7-8901-fabc-cccccccccccc",
+      "name": "Respond 500 Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1880, 500]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Validate Auth & Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Auth & Payload": {
+      "main": [
+        [
+          {
+            "node": "Auth OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auth OK?": {
+      "main": [
+        [
+          {
+            "node": "Build AI Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject Unauthorized",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build AI Prompt": {
+      "main": [
+        [
+          {
+            "node": "Call Gemini API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Gemini API": {
+      "main": [
+        [
+          {
+            "node": "Parse AI Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle AI Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Response": {
+      "main": [
+        [
+          {
+            "node": "Update Bubble - Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Bubble - Success": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handle AI Error": {
+      "main": [
+        [
+          {
+            "node": "Update Bubble - Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Bubble - Failed": {
+      "main": [
+        [
+          {
+            "node": "Respond 500 Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": ""
+  },
+  "staticData": null,
+  "tags": [
+    { "name": "bookleaf" },
+    { "name": "royalties" },
+    { "name": "notifications" }
+  ],
+  "triggerCount": 0,
+  "updatedAt": "2026-05-23T00:00:00.000Z",
+  "versionId": "bookleaf-v1-2026"
+}

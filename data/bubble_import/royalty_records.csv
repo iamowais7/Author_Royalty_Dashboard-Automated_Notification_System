@@ -1,0 +1,16 @@
+book_title,author_email,total_copies_sold,total_royalty_earned,royalty_paid,royalty_pending,last_payout_date,royalty_status
+The Winding Ganges,priya.sharma@gmail.com,1500,71820,40000,31820,2026-03-31,Pending
+Delhi Diaries,rajesh.kumar@gmail.com,2200,92136,92136,0,2026-03-31,Paid
+The Shadow Protocol,rajesh.kumar@gmail.com,3100,167028,130000,37028,2026-03-31,Pending
+Bangalore Blues,ananya.singh@gmail.com,800,28704,0,28704,,Overdue
+Digital Dhruv: A Coder's Journey,ananya.singh@gmail.com,1800,107784,107784,0,2026-03-31,Paid
+Voices of Madras,vikram.mehta@gmail.com,1200,86256,40000,46256,2025-06-30,Overdue
+The Monsoon Effect,vikram.mehta@gmail.com,950,39786,20000,19786,2026-03-31,Pending
+Petals and Prose,kavita.nair@gmail.com,600,17928,0,17928,,Overdue
+Building Bharat: Startup Stories,suresh.patel@gmail.com,4500,296460,296460,0,2026-03-31,Paid
+Hyderabad Mosaic,meera.reddy@gmail.com,750,35910,20000,15910,2026-03-31,Pending
+Kolkata Monsoon,arjun.kapoor@gmail.com,2800,100464,100464,0,2026-03-31,Paid
+Rajputana Rhapsody,sunita.gupta@gmail.com,1100,72468,30000,42468,2025-06-30,Overdue
+The Saffron Queen,sunita.gupta@gmail.com,900,48492,20000,28492,2025-06-30,Overdue
+Flavours of Kongu,ravi.krishnamurthy@gmail.com,3200,191616,191616,0,2026-03-31,Paid
+Coimbatore Chronicles,ravi.krishnamurthy@gmail.com,1400,67032,45000,22032,2026-03-31,Pending

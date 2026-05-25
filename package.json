@@ -1,0 +1,9 @@
+{
+  "name": "bookleaf-import",
+  "version": "1.0.0",
+  "description": "BookLeaf data import scripts",
+  "main": "index.js",
+  "dependencies": {
+    "puppeteer-core": "^24.43.1"
+  }
+}

@@ -1,0 +1,593 @@
+{
+  "authors": [
+    {
+      "id": "AUTH001",
+      "name": "Priya Sharma",
+      "email": "priya.sharma@gmail.com",
+      "phone": "+91-9876543210",
+      "city": "Mumbai",
+      "pen_name": null,
+      "bio": "Award-winning fiction author with a focus on contemporary Indian stories.",
+      "joined_date": "2021-03-15"
+    },
+    {
+      "id": "AUTH002",
+      "name": "Rajesh Kumar",
+      "email": "rajesh.kumar@gmail.com",
+      "phone": "+91-9812345678",
+      "city": "Delhi",
+      "pen_name": "R.K. Verma",
+      "bio": "Journalist turned author, specialising in non-fiction and thriller writing.",
+      "joined_date": "2020-07-22"
+    },
+    {
+      "id": "AUTH003",
+      "name": "Ananya Singh",
+      "email": "ananya.singh@gmail.com",
+      "phone": "+91-9945678901",
+      "city": "Bangalore",
+      "pen_name": null,
+      "bio": "Software engineer by day, storyteller by night. Writes contemporary fiction and tech memoirs.",
+      "joined_date": "2022-01-10"
+    },
+    {
+      "id": "AUTH004",
+      "name": "Vikram Mehta",
+      "email": "vikram.mehta@gmail.com",
+      "phone": "+91-9934567890",
+      "city": "Chennai",
+      "pen_name": "V.M. Rajan",
+      "bio": "Historian and cultural researcher with a passion for South Indian heritage.",
+      "joined_date": "2019-11-05"
+    },
+    {
+      "id": "AUTH005",
+      "name": "Kavita Nair",
+      "email": "kavita.nair@gmail.com",
+      "phone": "+91-9823456789",
+      "city": "Pune",
+      "pen_name": null,
+      "bio": "Poet and essayist exploring themes of identity, womanhood, and modern India.",
+      "joined_date": "2022-08-20"
+    },
+    {
+      "id": "AUTH006",
+      "name": "Suresh Patel",
+      "email": "suresh.patel@gmail.com",
+      "phone": "+91-9867890123",
+      "city": "Ahmedabad",
+      "pen_name": null,
+      "bio": "Serial entrepreneur and startup mentor. Author of India's leading business books.",
+      "joined_date": "2018-06-12"
+    },
+    {
+      "id": "AUTH007",
+      "name": "Meera Reddy",
+      "email": "meera.reddy@gmail.com",
+      "phone": "+91-9856789012",
+      "city": "Hyderabad",
+      "pen_name": "Meera R.",
+      "bio": "Former corporate professional turned author of urban fiction and thrillers.",
+      "joined_date": "2023-02-14"
+    },
+    {
+      "id": "AUTH008",
+      "name": "Arjun Kapoor",
+      "email": "arjun.kapoor@gmail.com",
+      "phone": "+91-9890123456",
+      "city": "Kolkata",
+      "pen_name": null,
+      "bio": "Bengali literary fiction writer with a knack for atmospheric storytelling.",
+      "joined_date": "2021-09-30"
+    },
+    {
+      "id": "AUTH009",
+      "name": "Sunita Gupta",
+      "email": "sunita.gupta@gmail.com",
+      "phone": "+91-9901234567",
+      "city": "Jaipur",
+      "pen_name": "Sunita Rajput",
+      "bio": "Historian and author of sweeping historical fiction set in Rajasthan.",
+      "joined_date": "2020-04-18"
+    },
+    {
+      "id": "AUTH010",
+      "name": "Ravi Krishnamurthy",
+      "email": "ravi.krishnamurthy@gmail.com",
+      "phone": "+91-9778901234",
+      "city": "Coimbatore",
+      "pen_name": null,
+      "bio": "Culinary historian and food writer documenting the rich culinary traditions of Tamil Nadu.",
+      "joined_date": "2021-12-01"
+    }
+  ],
+  "books": [
+    {
+      "id": "BOOK001",
+      "author_id": "AUTH001",
+      "title": "The Winding Ganges",
+      "isbn": "978-81-234-5678-9",
+      "genre": "Literary Fiction",
+      "status": "Published",
+      "publication_date": "2022-04-01",
+      "mrp": 399,
+      "print_partner": "Repro India",
+      "platforms": ["Amazon", "Flipkart", "BookLeaf Store"],
+      "royalty_rate_percent": 12
+    },
+    {
+      "id": "BOOK002",
+      "author_id": "AUTH001",
+      "title": "City of Lights: Mumbai Untold",
+      "isbn": null,
+      "genre": "Literary Fiction",
+      "status": "In Production",
+      "publication_date": null,
+      "mrp": null,
+      "print_partner": "In-House",
+      "platforms": [],
+      "royalty_rate_percent": 12
+    },
+    {
+      "id": "BOOK003",
+      "author_id": "AUTH002",
+      "title": "Delhi Diaries",
+      "isbn": "978-81-345-6789-0",
+      "genre": "Non-Fiction",
+      "status": "Published",
+      "publication_date": "2021-09-15",
+      "mrp": 349,
+      "print_partner": "Epitome Books",
+      "platforms": ["Amazon", "Flipkart", "Notion Press Store", "BookLeaf Store"],
+      "royalty_rate_percent": 12
+    },
+    {
+      "id": "BOOK004",
+      "author_id": "AUTH002",
+      "title": "The Shadow Protocol",
+      "isbn": "978-81-456-7890-1",
+      "genre": "Thriller",
+      "status": "Published",
+      "publication_date": "2023-03-20",
+      "mrp": 449,
+      "print_partner": "Epitome Books",
+      "platforms": ["Amazon", "Flipkart", "BookLeaf Store"],
+      "royalty_rate_percent": 12
+    },
+    {
+      "id": "BOOK005",
+      "author_id": "AUTH003",
+      "title": "Bangalore Blues",
+      "isbn": "978-81-567-8901-2",
+      "genre": "Contemporary Fiction",
+      "status": "Published",
+      "publication_date": "2023-05-01",
+      "mrp": 299,
+      "print_partner": "In-House",
+      "platforms": ["Amazon", "BookLeaf Store"],
+      "royalty_rate_percent": 12
+    },
+    {
+      "id": "BOOK006",
+      "author_id": "AUTH003",
+      "title": "Digital Dhruv: A Coder's Journey",
+      "isbn": "978-81-678-9012-3",
+      "genre": "Tech Memoir",
+      "status": "Published",
+      "publication_date": "2024-01-10",
+      "mrp": 499,
+      "print_partner": "Repro India",
+      "platforms": ["Amazon", "Flipkart", "BookLeaf Store"],
+      "royalty_rate_percent": 12
+    },
+    {
+      "id": "BOOK007",
+      "author_id": "AUTH004",
+      "title": "Voices of Madras",
+      "isbn": "978-81-789-0123-4",
+      "genre": "History",
+      "status": "Published",
+      "publication_date": "2020-11-15",
+      "mrp": 599,
+      "print_partner": "Repro India",
+      "platforms": ["Amazon", "Flipkart", "Notion Press Store", "BookLeaf Store"],
+      "royalty_rate_percent": 12
+    },
+    {
+      "id": "BOOK008",
+      "author_id": "AUTH004",
+      "title": "The Monsoon Effect",
+      "isbn": "978-81-890-1234-5",
+      "genre": "Literary Fiction",
+      "status": "Published",
+      "publication_date": "2023-07-20",
+      "mrp": 349,
+      "print_partner": "In-House",
+      "platforms": ["Amazon", "BookLeaf Store"],
+      "royalty_rate_percent": 12
+    },
+    {
+      "id": "BOOK009",
+      "author_id": "AUTH005",
+      "title": "Petals and Prose",
+      "isbn": "978-81-901-2345-6",
+      "genre": "Poetry",
+      "status": "Published",
+      "publication_date": "2023-08-15",
+      "mrp": 249,
+      "print_partner": "In-House",
+      "platforms": ["Amazon", "BookLeaf Store"],
+      "royalty_rate_percent": 12
+    },
+    {
+      "id": "BOOK010",
+      "author_id": "AUTH006",
+      "title": "Building Bharat: Startup Stories",
+      "isbn": "978-81-012-3456-7",
+      "genre": "Business",
+      "status": "Published",
+      "publication_date": "2019-06-01",
+      "mrp": 549,
+      "print_partner": "Epitome Books",
+      "platforms": ["Amazon", "Flipkart", "Notion Press Store", "BookLeaf Store"],
+      "royalty_rate_percent": 12
+    },
+    {
+      "id": "BOOK011",
+      "author_id": "AUTH006",
+      "title": "The Next Unicorn: India's Startup Playbook",
+      "isbn": null,
+      "genre": "Business",
+      "status": "In Production",
+      "publication_date": null,
+      "mrp": null,
+      "print_partner": "Epitome Books",
+      "platforms": [],
+      "royalty_rate_percent": 12
+    },
+    {
+      "id": "BOOK012",
+      "author_id": "AUTH007",
+      "title": "Hyderabad Mosaic",
+      "isbn": "978-81-123-4567-8",
+      "genre": "Non-Fiction",
+      "status": "Published",
+      "publication_date": "2023-09-01",
+      "mrp": 399,
+      "print_partner": "Repro India",
+      "platforms": ["Amazon", "Flipkart", "BookLeaf Store"],
+      "royalty_rate_percent": 12
+    },
+    {
+      "id": "BOOK013",
+      "author_id": "AUTH007",
+      "title": "The Algorithm",
+      "isbn": null,
+      "genre": "Thriller",
+      "status": "In Production",
+      "publication_date": null,
+      "mrp": null,
+      "print_partner": "Repro India",
+      "platforms": [],
+      "royalty_rate_percent": 12
+    },
+    {
+      "id": "BOOK014",
+      "author_id": "AUTH008",
+      "title": "Kolkata Monsoon",
+      "isbn": "978-81-234-5670-3",
+      "genre": "Literary Fiction",
+      "status": "Published",
+      "publication_date": "2022-07-10",
+      "mrp": 299,
+      "print_partner": "In-House",
+      "platforms": ["Amazon", "Flipkart", "BookLeaf Store"],
+      "royalty_rate_percent": 12
+    },
+    {
+      "id": "BOOK015",
+      "author_id": "AUTH009",
+      "title": "Rajputana Rhapsody",
+      "isbn": "978-81-345-6780-7",
+      "genre": "History",
+      "status": "Published",
+      "publication_date": "2021-02-14",
+      "mrp": 549,
+      "print_partner": "Epitome Books",
+      "platforms": ["Amazon", "Flipkart", "Notion Press Store", "BookLeaf Store"],
+      "royalty_rate_percent": 12
+    },
+    {
+      "id": "BOOK016",
+      "author_id": "AUTH009",
+      "title": "The Saffron Queen",
+      "isbn": "978-81-456-7891-8",
+      "genre": "Historical Fiction",
+      "status": "Published",
+      "publication_date": "2023-01-20",
+      "mrp": 449,
+      "print_partner": "Epitome Books",
+      "platforms": ["Amazon", "Flipkart", "BookLeaf Store"],
+      "royalty_rate_percent": 12
+    },
+    {
+      "id": "BOOK017",
+      "author_id": "AUTH010",
+      "title": "Flavours of Kongu",
+      "isbn": "978-81-567-8902-9",
+      "genre": "Food & Culture",
+      "status": "Published",
+      "publication_date": "2022-10-05",
+      "mrp": 499,
+      "print_partner": "Repro India",
+      "platforms": ["Amazon", "Flipkart", "BookLeaf Store"],
+      "royalty_rate_percent": 12
+    },
+    {
+      "id": "BOOK018",
+      "author_id": "AUTH010",
+      "title": "Coimbatore Chronicles",
+      "isbn": "978-81-678-9013-6",
+      "genre": "History",
+      "status": "Published",
+      "publication_date": "2024-03-15",
+      "mrp": 399,
+      "print_partner": "In-House",
+      "platforms": ["Amazon", "BookLeaf Store"],
+      "royalty_rate_percent": 12
+    }
+  ],
+  "royalty_records": [
+    {
+      "id": "ROY001",
+      "book_id": "BOOK001",
+      "author_id": "AUTH001",
+      "total_copies_sold": 1500,
+      "total_royalty_earned": 71820,
+      "royalty_paid": 40000,
+      "royalty_pending": 31820,
+      "last_payout_date": "2026-03-31",
+      "royalty_status": "Pending",
+      "payout_history": [
+        { "date": "2022-08-14", "amount": 10000, "quarter": "Q1 2022-23", "reference": "BL-PAY-2022-001" },
+        { "date": "2023-02-13", "amount": 15000, "quarter": "Q3 2022-23", "reference": "BL-PAY-2023-001" },
+        { "date": "2023-08-14", "amount": 15000, "quarter": "Q1 2023-24", "reference": "BL-PAY-2023-002" },
+        { "date": "2026-03-31", "amount": 0, "quarter": "Q4 2025-26", "reference": "BL-PAY-2026-001" }
+      ]
+    },
+    {
+      "id": "ROY002",
+      "book_id": "BOOK003",
+      "author_id": "AUTH002",
+      "total_copies_sold": 2200,
+      "total_royalty_earned": 92136,
+      "royalty_paid": 92136,
+      "royalty_pending": 0,
+      "last_payout_date": "2026-03-31",
+      "royalty_status": "Paid",
+      "payout_history": [
+        { "date": "2021-11-14", "amount": 20000, "quarter": "Q2 2021-22", "reference": "BL-PAY-2021-001" },
+        { "date": "2022-05-15", "amount": 25000, "quarter": "Q4 2021-22", "reference": "BL-PAY-2022-002" },
+        { "date": "2022-11-14", "amount": 25000, "quarter": "Q2 2022-23", "reference": "BL-PAY-2022-003" },
+        { "date": "2023-05-15", "amount": 22136, "quarter": "Q4 2022-23", "reference": "BL-PAY-2023-003" },
+        { "date": "2026-03-31", "amount": 0, "quarter": "Q4 2025-26", "reference": "BL-PAY-2026-002" }
+      ]
+    },
+    {
+      "id": "ROY003",
+      "book_id": "BOOK004",
+      "author_id": "AUTH002",
+      "total_copies_sold": 3100,
+      "total_royalty_earned": 167028,
+      "royalty_paid": 130000,
+      "royalty_pending": 37028,
+      "last_payout_date": "2026-03-31",
+      "royalty_status": "Pending",
+      "payout_history": [
+        { "date": "2023-08-14", "amount": 30000, "quarter": "Q1 2023-24", "reference": "BL-PAY-2023-004" },
+        { "date": "2024-02-13", "amount": 35000, "quarter": "Q3 2023-24", "reference": "BL-PAY-2024-001" },
+        { "date": "2024-08-14", "amount": 35000, "quarter": "Q1 2024-25", "reference": "BL-PAY-2024-002" },
+        { "date": "2025-02-13", "amount": 30000, "quarter": "Q3 2024-25", "reference": "BL-PAY-2025-001" },
+        { "date": "2026-03-31", "amount": 0, "quarter": "Q4 2025-26", "reference": "BL-PAY-2026-003" }
+      ]
+    },
+    {
+      "id": "ROY004",
+      "book_id": "BOOK005",
+      "author_id": "AUTH003",
+      "total_copies_sold": 800,
+      "total_royalty_earned": 28704,
+      "royalty_paid": 0,
+      "royalty_pending": 28704,
+      "last_payout_date": null,
+      "royalty_status": "Overdue",
+      "payout_history": []
+    },
+    {
+      "id": "ROY005",
+      "book_id": "BOOK006",
+      "author_id": "AUTH003",
+      "total_copies_sold": 1800,
+      "total_royalty_earned": 107784,
+      "royalty_paid": 107784,
+      "royalty_pending": 0,
+      "last_payout_date": "2026-03-31",
+      "royalty_status": "Paid",
+      "payout_history": [
+        { "date": "2024-05-15", "amount": 40000, "quarter": "Q4 2023-24", "reference": "BL-PAY-2024-003" },
+        { "date": "2024-11-14", "amount": 40000, "quarter": "Q2 2024-25", "reference": "BL-PAY-2024-004" },
+        { "date": "2025-05-15", "amount": 27784, "quarter": "Q4 2024-25", "reference": "BL-PAY-2025-002" },
+        { "date": "2026-03-31", "amount": 0, "quarter": "Q4 2025-26", "reference": "BL-PAY-2026-004" }
+      ]
+    },
+    {
+      "id": "ROY006",
+      "book_id": "BOOK007",
+      "author_id": "AUTH004",
+      "total_copies_sold": 1200,
+      "total_royalty_earned": 86256,
+      "royalty_paid": 40000,
+      "royalty_pending": 46256,
+      "last_payout_date": "2025-06-30",
+      "royalty_status": "Overdue",
+      "payout_history": [
+        { "date": "2021-02-13", "amount": 10000, "quarter": "Q3 2020-21", "reference": "BL-PAY-2021-002" },
+        { "date": "2021-08-14", "amount": 15000, "quarter": "Q1 2021-22", "reference": "BL-PAY-2021-003" },
+        { "date": "2022-02-13", "amount": 15000, "quarter": "Q3 2021-22", "reference": "BL-PAY-2022-004" },
+        { "date": "2025-06-30", "amount": 0, "quarter": "Q1 2025-26", "reference": "BL-PAY-2025-003" }
+      ]
+    },
+    {
+      "id": "ROY007",
+      "book_id": "BOOK008",
+      "author_id": "AUTH004",
+      "total_copies_sold": 950,
+      "total_royalty_earned": 39786,
+      "royalty_paid": 20000,
+      "royalty_pending": 19786,
+      "last_payout_date": "2026-03-31",
+      "royalty_status": "Pending",
+      "payout_history": [
+        { "date": "2023-11-14", "amount": 10000, "quarter": "Q2 2023-24", "reference": "BL-PAY-2023-005" },
+        { "date": "2024-05-15", "amount": 10000, "quarter": "Q4 2023-24", "reference": "BL-PAY-2024-005" },
+        { "date": "2026-03-31", "amount": 0, "quarter": "Q4 2025-26", "reference": "BL-PAY-2026-005" }
+      ]
+    },
+    {
+      "id": "ROY008",
+      "book_id": "BOOK009",
+      "author_id": "AUTH005",
+      "total_copies_sold": 600,
+      "total_royalty_earned": 17928,
+      "royalty_paid": 0,
+      "royalty_pending": 17928,
+      "last_payout_date": null,
+      "royalty_status": "Overdue",
+      "payout_history": []
+    },
+    {
+      "id": "ROY009",
+      "book_id": "BOOK010",
+      "author_id": "AUTH006",
+      "total_copies_sold": 4500,
+      "total_royalty_earned": 296460,
+      "royalty_paid": 296460,
+      "royalty_pending": 0,
+      "last_payout_date": "2026-03-31",
+      "royalty_status": "Paid",
+      "payout_history": [
+        { "date": "2019-11-14", "amount": 30000, "quarter": "Q2 2019-20", "reference": "BL-PAY-2019-001" },
+        { "date": "2020-05-15", "amount": 40000, "quarter": "Q4 2019-20", "reference": "BL-PAY-2020-001" },
+        { "date": "2020-11-14", "amount": 40000, "quarter": "Q2 2020-21", "reference": "BL-PAY-2020-002" },
+        { "date": "2021-05-15", "amount": 40000, "quarter": "Q4 2020-21", "reference": "BL-PAY-2021-004" },
+        { "date": "2021-11-14", "amount": 40000, "quarter": "Q2 2021-22", "reference": "BL-PAY-2021-005" },
+        { "date": "2022-05-15", "amount": 40000, "quarter": "Q4 2021-22", "reference": "BL-PAY-2022-005" },
+        { "date": "2022-11-14", "amount": 30000, "quarter": "Q2 2022-23", "reference": "BL-PAY-2022-006" },
+        { "date": "2023-05-15", "amount": 30000, "quarter": "Q4 2022-23", "reference": "BL-PAY-2023-006" },
+        { "date": "2023-11-14", "amount": 26460, "quarter": "Q2 2023-24", "reference": "BL-PAY-2023-007" },
+        { "date": "2026-03-31", "amount": 0, "quarter": "Q4 2025-26", "reference": "BL-PAY-2026-006" }
+      ]
+    },
+    {
+      "id": "ROY010",
+      "book_id": "BOOK012",
+      "author_id": "AUTH007",
+      "total_copies_sold": 750,
+      "total_royalty_earned": 35910,
+      "royalty_paid": 20000,
+      "royalty_pending": 15910,
+      "last_payout_date": "2026-03-31",
+      "royalty_status": "Pending",
+      "payout_history": [
+        { "date": "2023-11-14", "amount": 10000, "quarter": "Q2 2023-24", "reference": "BL-PAY-2023-008" },
+        { "date": "2024-05-15", "amount": 10000, "quarter": "Q4 2023-24", "reference": "BL-PAY-2024-006" },
+        { "date": "2026-03-31", "amount": 0, "quarter": "Q4 2025-26", "reference": "BL-PAY-2026-007" }
+      ]
+    },
+    {
+      "id": "ROY011",
+      "book_id": "BOOK014",
+      "author_id": "AUTH008",
+      "total_copies_sold": 2800,
+      "total_royalty_earned": 100464,
+      "royalty_paid": 100464,
+      "royalty_pending": 0,
+      "last_payout_date": "2026-03-31",
+      "royalty_status": "Paid",
+      "payout_history": [
+        { "date": "2022-11-14", "amount": 20000, "quarter": "Q2 2022-23", "reference": "BL-PAY-2022-007" },
+        { "date": "2023-05-15", "amount": 25000, "quarter": "Q4 2022-23", "reference": "BL-PAY-2023-009" },
+        { "date": "2023-11-14", "amount": 25000, "quarter": "Q2 2023-24", "reference": "BL-PAY-2023-010" },
+        { "date": "2024-05-15", "amount": 30464, "quarter": "Q4 2023-24", "reference": "BL-PAY-2024-007" },
+        { "date": "2026-03-31", "amount": 0, "quarter": "Q4 2025-26", "reference": "BL-PAY-2026-008" }
+      ]
+    },
+    {
+      "id": "ROY012",
+      "book_id": "BOOK015",
+      "author_id": "AUTH009",
+      "total_copies_sold": 1100,
+      "total_royalty_earned": 72468,
+      "royalty_paid": 30000,
+      "royalty_pending": 42468,
+      "last_payout_date": "2025-06-30",
+      "royalty_status": "Overdue",
+      "payout_history": [
+        { "date": "2021-08-14", "amount": 15000, "quarter": "Q1 2021-22", "reference": "BL-PAY-2021-006" },
+        { "date": "2022-02-13", "amount": 15000, "quarter": "Q3 2021-22", "reference": "BL-PAY-2022-008" },
+        { "date": "2025-06-30", "amount": 0, "quarter": "Q1 2025-26", "reference": "BL-PAY-2025-004" }
+      ]
+    },
+    {
+      "id": "ROY013",
+      "book_id": "BOOK016",
+      "author_id": "AUTH009",
+      "total_copies_sold": 900,
+      "total_royalty_earned": 48492,
+      "royalty_paid": 20000,
+      "royalty_pending": 28492,
+      "last_payout_date": "2025-06-30",
+      "royalty_status": "Overdue",
+      "payout_history": [
+        { "date": "2023-05-15", "amount": 10000, "quarter": "Q4 2022-23", "reference": "BL-PAY-2023-011" },
+        { "date": "2023-11-14", "amount": 10000, "quarter": "Q2 2023-24", "reference": "BL-PAY-2023-012" },
+        { "date": "2025-06-30", "amount": 0, "quarter": "Q1 2025-26", "reference": "BL-PAY-2025-005" }
+      ]
+    },
+    {
+      "id": "ROY014",
+      "book_id": "BOOK017",
+      "author_id": "AUTH010",
+      "total_copies_sold": 3200,
+      "total_royalty_earned": 191616,
+      "royalty_paid": 191616,
+      "royalty_pending": 0,
+      "last_payout_date": "2026-03-31",
+      "royalty_status": "Paid",
+      "payout_history": [
+        { "date": "2023-02-13", "amount": 40000, "quarter": "Q3 2022-23", "reference": "BL-PAY-2023-013" },
+        { "date": "2023-08-14", "amount": 40000, "quarter": "Q1 2023-24", "reference": "BL-PAY-2023-014" },
+        { "date": "2024-02-13", "amount": 40000, "quarter": "Q3 2023-24", "reference": "BL-PAY-2024-008" },
+        { "date": "2024-08-14", "amount": 40000, "quarter": "Q1 2024-25", "reference": "BL-PAY-2024-009" },
+        { "date": "2025-02-13", "amount": 31616, "quarter": "Q3 2024-25", "reference": "BL-PAY-2025-006" },
+        { "date": "2026-03-31", "amount": 0, "quarter": "Q4 2025-26", "reference": "BL-PAY-2026-009" }
+      ]
+    },
+    {
+      "id": "ROY015",
+      "book_id": "BOOK018",
+      "author_id": "AUTH010",
+      "total_copies_sold": 1400,
+      "total_royalty_earned": 67032,
+      "royalty_paid": 45000,
+      "royalty_pending": 22032,
+      "last_payout_date": "2026-03-31",
+      "royalty_status": "Pending",
+      "payout_history": [
+        { "date": "2024-08-14", "amount": 20000, "quarter": "Q1 2024-25", "reference": "BL-PAY-2024-010" },
+        { "date": "2025-02-13", "amount": 25000, "quarter": "Q3 2024-25", "reference": "BL-PAY-2025-007" },
+        { "date": "2026-03-31", "amount": 0, "quarter": "Q4 2025-26", "reference": "BL-PAY-2026-010" }
+      ]
+    }
+  ]
+}
